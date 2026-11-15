@@ -1,1 +1,1 @@
-LingualBridge 2b7ae147e1898ca580540c3043a211da313787b8 (clean)
+LingualBridge: standalone repository since 2026-11-16 (from the hand-over package of 2b7ae147e1898ca580540c3043a211da313787b8); see git log

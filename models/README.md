@@ -1,6 +1,6 @@
 # Models (not in git)
 
-The model files are 3.1 GB (the largest 1.4 GB) and are not stored in this repository. Get them from the offline
+The model files are 3.0 GB (the largest 1.4 GB) and are not stored in this repository. Get them from the offline
 package on Google Drive, **`ship.tar.xz`**: [DRIVE URL]. It contains this same folder with the models in place.
 
 From the repository root, after downloading `ship.tar.xz` next to it:
@@ -18,8 +18,8 @@ Only `build.sh` and `install.sh` need them. The app (`LingualBridge.apk`, on the
 | `asr/mmproj-q8_0.gguf` | 339.2 MB | `46c1d533af3f354ceb37ce855dbceff7da7fa7cf1e6a523df3b13440bd164c0d` |
 | `asr/qwen3-asr-1.7b-4lang-r7-q4km.gguf` | 1023.0 MB | `98ddfef040a5ac0176d8cf17281b96829f4f814ccf4cd5fa5e3adaa40fab13dc` |
 | `mt/hy-mt2-1.8b-q6_k.gguf` | 1406.5 MB | `31d752d8e36087672cfd1cdff1a51e10b11e109da1bcdabb232837d5a4defcb2` |
-| `tts/en_US-ryan-high.onnx` | 115.2 MB | `b3990d7606e183ec8dbfba70a4607074f162de1a0c412e0180d1ff60bb154eca` |
-| `tts/en_US-ryan-high.onnx.json` | 4.1 kB | `c6d3b98f08315cb4bebf0d49d50fc4ff491b503c64b940cd3d5ca28543b48011` |
+| `tts/en_US-ryan-medium.onnx` | 60.3 MB | `33b53106e049f68a51f014e4fa10bf5a04e0f7d6668692dc05228cc4554c1d71` |
+| `tts/en_US-ryan-medium.onnx.json` | 5.3 kB | `774482143a035ce5ec26e3546b50f079de282b27eb3f8498b8a03906edbfe564` |
 | `tts/piper_ko_female_v1.onnx` | 60.6 MB | `87761de9a1b1ae548d3b099304620f400e92c49e828befa172331b42e9c7ee2d` |
 | `tts/piper_ko_female_v1.onnx.json` | 4.9 kB | `e6257ee2956315e515b90b358b176195bd416ff3dd9174d3b66250d95d86164b` |
 | `tts/vi_VN-csa-voice-piper-v3-medium.onnx` | 73.5 MB | `99424831c88afec929eba3aef83a1b3d92f261b0bdc771bc2458f7f1ba63b6d2` |

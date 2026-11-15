@@ -2,3 +2,5 @@
 /models/*/*
 # build output of build.sh
 /phone/
+# work files of build.sh
+/build/

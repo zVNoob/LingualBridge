@@ -22,7 +22,7 @@ included in this package.
 
 | Voice | Use | Licence |
 |---|---|---|
-| `en_US-ryan-high` | English | CC BY-NC-SA 4.0: **non-commercial** |
+| `en_US-ryan-medium` | English | CC BY-NC-SA 4.0: **non-commercial** |
 | `vi_VN-csa-voice-piper-v3-medium` (speaker 2) | Vietnamese | **VERIFY:** published by CakeByVPBank; source dataset lineage unclear |
 | `zh_CN-huayan-medium` | Chinese | **VERIFY:** see the voice's MODEL_CARD in the Piper voices repository |
 | `piper_ko_female_v1` | Korean | **VERIFY:** no licence stated by the publisher |

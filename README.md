@@ -46,7 +46,7 @@ phone, one folder per app start (`/storage/emulated/0/Documents/LingualBridge`, 
 
 ## Models
 
-The offline package (`ship.tar.xz`) has them in `models/`. The git repository leaves them out (3.1 GB, too large
+The offline package (`ship.tar.xz`) has them in `models/`. The git repository leaves them out (3.0 GB, too large
 for git): download `ship.tar.xz` from Google Drive ([DRIVE URL]); `models/README.md` shows how to copy only the
 models in and check them. They are needed only to build (`build.sh`) or for the rooted install; the app already
 contains them.
@@ -60,7 +60,7 @@ contains them.
 | `models/asr/` | ASR: `qwen3-asr-1.7b-4lang-r7-q4km.gguf` (our fine-tune of Qwen3-ASR-1.7B) + audio encoder `mmproj-q8_0.gguf` |
 | `models/mt/` | MT: `hy-mt2-1.8b-q6_k.gguf` |
 | `models/vad/` | `silero_vad.onnx` |
-| `models/tts/` | Piper voices: en ryan-high, vi CSA v3 (speaker 2), zh huayan, ko female v1 |
+| `models/tts/` | Piper voices: en ryan-medium, vi CSA v3 (speaker 2), zh huayan, ko female v1 |
 | `build.sh` | builds everything from `source/` + `models/`: the app `phone/LingualBridge.apk` (same as the delivered one), the rooted runtime `phone/s2st-qdc`, the button-box firmware |
 | `install.sh` | **rooted phones:** copies `phone/s2st-qdc` to the phone and starts it at every boot, driven by the USB button box |
 | `esp.sh` | rooted install: the button box's buttons from the computer (`./esp.sh 2`, `./esp.sh rest`, …) |

@@ -2524,3 +2524,27 @@ Tools: `tools/memtest/` (`memtest.sh`, `summarize.py`). Results are in `tools/me
   86 °C): the translator's 85 °C stop watches the NSP. Don't chain more than one full pass without a longer cool-down.
 - **Known:** a noise hallucination can still merge into a real utterance when they share a segment
   ("I'm not sure." before the real sentence).
+
+## §29 — English voice ryan-high → ryan-medium; standalone repository (2026-11-16)
+
+- **Repository:** the development checkout was replaced by this standalone repository (the hand-over package
+  layout: `source/lingualbridge`, `source/third_party`, `build.sh`; models not in git, see `models/README.md`),
+  first commit 473fa8d = the hand-over package of LingualBridge 2b7ae14. `build.sh` here rebuilt everything; the
+  APK is signed with a new local key (`build/signing.keystore`), so the earlier app had to be uninstalled first.
+  `bench/` (benchmark package scripts) was not in the hand-over package; its run-time scripts are in
+  `dist/lbbench` of the workstation.
+- **Why:** vi→en first translated audio was the slowest direction (median 1968 ms, p90 2400 ms). Breakdown per
+  utterance: ASR and MT were as fast as elsewhere; the first clause took 691 ms (p90 861) to synthesise with
+  `en_US-ryan-high`, against 119–150 ms for the "medium" voices of the other languages.
+- **Phone A/B, same 20 vi→en clips:** synthesis of the first clause, median: ryan-high 642 ms, lessac-medium 110 ms,
+  ryan-medium 104 ms; first translated audio, median / p90 (18 clips): 1856 / 2157, 1358 / 1594, 1383 / 1604 ms.
+  lessac-medium sounded robotic; ryan-medium is the same speaker as ryan-high (CC BY-NC-SA 4.0, as before). Two
+  clips of the ryan-medium run were slow for another reason: the NPU ASR decoder returned NaN on one (item 7), and
+  the first use of the GPU fallback loads its decoder: 9.0 s to the transcript; the next clip queued behind it.
+  It did not happen in the 1,000-utterance benchmark (0 fallbacks). Preloading the fallback would cost ~1 GB.
+- **Change:** `mono.cc` English default `en_US-ryan-medium` (also the app's model check, `build_apk.sh`,
+  `build_ship.sh`, READMEs). Translator `f9d3265600a9`.
+- **Benchmark, vi→en rerun (airplane mode):** first translated audio median 1968 → 1376 ms, p90 2400 → 1652 ms;
+  ASR unchanged (WER 19.4 %, LID 100 %); peak NPU/CPU 71 / 68 °C (was 86 / 95 °C at the end of the six back-to-back
+  runs). Median over all utterances 1404 → 1374 ms. Models + voices 3080 → 3026 MiB. The other 5 directions keep
+  their 2026-11-15 results (translator 7ad0f6a37be8): they never use the English voice.

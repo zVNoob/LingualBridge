@@ -236,7 +236,7 @@ public class TranslatorService extends Service {
 
     private String missingData() {
         String[] need = {"model/qwen3-asr-1.7b-4lang-r7-q4km.gguf", "model/mmproj-q8_0.gguf",
-                "model/hy-mt2-1.8b-q6_k.gguf", "model/silero_vad.onnx", "voices/en_US-ryan-high.onnx",
+                "model/hy-mt2-1.8b-q6_k.gguf", "model/silero_vad.onnx", "voices/en_US-ryan-medium.onnx",
                 "voices/vi_VN-csa-voice-piper-v3-medium.onnx", "voices/zh_CN-huayan-medium.onnx", "voices/piper_ko_female_v1.onnx"};
         for (String n : need) if (!new File(dataDir, n).canRead()) return n;
         return null;

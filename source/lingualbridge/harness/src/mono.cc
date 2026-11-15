@@ -837,10 +837,11 @@ int main(int argc, char ** argv) {
     double speech_min_s = 0.25;     // --speech-min-s: ...or this much speech in seconds. Short phrases with long quiet
                                     // padding (Round 3 Vietnamese) share only 0.26-0.39 but hold 0.27-2.0 s of speech;
                                     // the noise hallucinations of that run held 0.0 s (2026-11-15)
-    // TTS voices (TTS_REPORT.md, 2026-10-18): VI CakeByVPBank Piper v3 speaker 2 "Quang Huy", EN ryan-high,
+    // TTS voices (TTS_REPORT.md, 2026-10-18): VI CakeByVPBank Piper v3 speaker 2 "Quang Huy", EN ryan-medium (ryan-high
+    // until 2026-11-16: same speaker, 640 vs 105 ms per first clause on the phone),
     // ZH huayan, KO YJin1983 female. --voice LANG=NAME[:SID] replaces one (e.g. vi=vi_VN-vais1000-medium).
     std::map<std::string, std::string> voices = {
-        {"en", "en_US-ryan-high"}, {"vi", "vi_VN-csa-voice-piper-v3-medium:2"},
+        {"en", "en_US-ryan-medium"}, {"vi", "vi_VN-csa-voice-piper-v3-medium:2"},
         {"zh", "zh_CN-huayan-medium"}, {"ko", "piper_ko_female_v1"}};
     VadConfig vcfg;
     for (int i = 1; i < argc; ++i) {

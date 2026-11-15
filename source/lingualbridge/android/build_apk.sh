@@ -55,7 +55,7 @@ cp "$B/apk/dex/classes.dex" "$B/apk/root/"
   mkdir -p "$B/apk/root/assets/models/model" "$B/apk/root/assets/models/voices"
   for f in qwen3-asr-1.7b-4lang-r7-q4km.gguf mmproj-q8_0.gguf hy-mt2-1.8b-q6_k.gguf silero_vad.onnx; do
     ln -f "$RT/model/$f" "$B/apk/root/assets/models/model/$f" 2>/dev/null || cp "$RT/model/$f" "$B/apk/root/assets/models/model/"; done
-  for v in en_US-ryan-high vi_VN-csa-voice-piper-v3-medium zh_CN-huayan-medium piper_ko_female_v1; do for e in onnx onnx.json; do
+  for v in en_US-ryan-medium vi_VN-csa-voice-piper-v3-medium zh_CN-huayan-medium piper_ko_female_v1; do for e in onnx onnx.json; do
     ln -f "$RT/voices/$v.$e" "$B/apk/root/assets/models/voices/$v.$e" 2>/dev/null || cp "$RT/voices/$v.$e" "$B/apk/root/assets/models/voices/"; done; done
   ( cd "$B/apk/root" && zip -q -0 -r "$B/apk/base.apk" assets/models )
 }

@@ -40,7 +40,7 @@ pull $DEV/model/qwen3-asr-1.7b-4lang-r7-q4km.gguf "$M/asr/qwen3-asr-1.7b-4lang-r
 pull $DEV/model/mmproj-q8_0.gguf "$M/asr/mmproj-q8_0.gguf"
 pull $DEV/model/hy-mt2-1.8b-q6_k.gguf "$M/mt/hy-mt2-1.8b-q6_k.gguf"
 pull $DEV/model/silero_vad.onnx "$M/vad/silero_vad.onnx"
-for v in en_US-ryan-high vi_VN-csa-voice-piper-v3-medium zh_CN-huayan-medium piper_ko_female_v1; do   # mono.cc defaults
+for v in en_US-ryan-medium vi_VN-csa-voice-piper-v3-medium zh_CN-huayan-medium piper_ko_female_v1; do   # mono.cc defaults
   pull $DEV/voices/$v.onnx "$M/tts/$v.onnx"; pull $DEV/voices/$v.onnx.json "$M/tts/$v.onnx.json"; done
 say "$(find "$M" -type f | wc -l) files, $(du -sh "$M" | cut -f1)"
 
