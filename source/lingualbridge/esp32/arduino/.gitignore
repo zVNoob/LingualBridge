@@ -1,0 +1,4 @@
+.build/
+main.elf
+main.bin
+main.map

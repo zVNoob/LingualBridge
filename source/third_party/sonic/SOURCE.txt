@@ -1,0 +1,1 @@
+sonic fbf75c3d6d846bad3bb3d456cbc5d07d9fd8c104 (https://github.com/waywardgeek/sonic), the commit espeak-ng 1.52.0 pins

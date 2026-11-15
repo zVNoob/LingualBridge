@@ -1,0 +1,4 @@
+# model files (3.1 GB, too large for git): see models/README.md
+/models/*/*
+# build output of build.sh
+/phone/

@@ -1,0 +1,14 @@
+# esptool / pyserial venv (recreate: python3 -m venv .venv && .venv/bin/pip install esptool==5.6.0 pyserial)
+.venv/
+# factory flash dump of the board (a firmware image; keep local)
+backup/
+# build outputs
+.build/
+*.elf
+*.bin
+*.map
+# editor tooling (regenerate: make clean && bear -- make)
+compile_commands.json
+.cache/
+# local copies
+*.bak

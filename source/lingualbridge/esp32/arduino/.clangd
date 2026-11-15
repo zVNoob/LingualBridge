@@ -1,0 +1,20 @@
+# clangd setup for this bare-metal ESP32-C3 project (Neovim/VS Code pick it up from this folder).
+# compile_commands.json (make clean && bear -- make) holds the real g++ commands, but clangd's
+# own compiler cannot follow --specs=picolibcpp.specs, so it would not find the picolibc and
+# libstdc++ headers. Instead of the --query-driver argument, give it the target and the same
+# include paths g++ uses (riscv64-unknown-elf-g++ --specs=picolibcpp.specs -march=rv32imc_zicsr
+# -mabi=ilp32 -xc++ -E -v /dev/null), in the same order. GCC's own include dir is left out:
+# clang uses its built-in stddef.h / stdarg.h etc.
+CompileFlags:
+  Add:
+    - --target=riscv32-unknown-elf
+    - -march=rv32imc_zicsr
+    - -mabi=ilp32
+    - -nostdlibinc
+    - -isystem/usr/lib/picolibc/riscv64-unknown-elf/include
+    - -isystem/usr/lib/riscv64-unknown-elf/include/c++/14.2.0
+    - -isystem/usr/lib/riscv64-unknown-elf/include/c++/14.2.0/riscv64-unknown-elf/rv32im/ilp32
+    - -isystem/usr/lib/riscv64-unknown-elf/include/c++/14.2.0/backward
+    - -isystem/usr/lib/riscv64-unknown-elf/include
+  Remove:
+    - --specs=*
