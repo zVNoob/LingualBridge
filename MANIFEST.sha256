@@ -83,7 +83,7 @@ d903ccfa4c276b9aa73f70a9888d520331a0a4b4c0e55a6d3b1cce158b4990f3  ./source/lingu
 b08026e1adb8dc2300f3381418fc88073497e35dfd0fa11a58f34864418df0a6  ./source/lingualbridge/harness/src/http.cc
 415fc944dc1e4dc952194f86cab8f657357e33b992dff3be612f5d5b13bb712d  ./source/lingualbridge/harness/src/http.h
 e7b5e5ead37fd7122a11f3401be462369850230c91ed4d3581003ff89e175a43  ./source/lingualbridge/harness/src/main.cc
-b4b49064c924cf5a5a8b948f4c73dee87f335c309bdd8a00a5b6e884f1c373a2  ./source/lingualbridge/harness/src/mono.cc
+06d186dd7700a88c9f2f5347e936ccee0bde50b00f710513097ecf626540c9d4  ./source/lingualbridge/harness/src/mono.cc
 3862e09190c930a24e1216932035a2c3974741e0841ad7070d463c0d59d0152c  ./source/lingualbridge/harness/src/mt_prompt_dump.cc
 aba985eabfd803e76feda3163395c618683751b4f8f06a24161570da6669f0b1  ./source/lingualbridge/harness/src/pipeline.h
 697adfc602bfa48e51d92dd3c5a7bec019b8fe36ea7050d2b966eb0f6799eb62  ./source/lingualbridge/harness/src/silero.cc

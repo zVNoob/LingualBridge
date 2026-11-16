@@ -8,9 +8,8 @@
 //   * ASR of utterance N+1 overlaps MT/TTS of utterance N (measured: -1.3 s per
 //     pair, measured with a one-process co-residency probe), with each stage on its own thread and device.
 //   * Speculative ASR: decode starts after --spec-ms of silence, inside the VAD
-//     hangover; if speech resumes the result is discarded (config E:
-//     same transcripts, 19 -> 11 of 113 utterances over 2 s).
-//   * Per-language policy (config G): for en/vi/ko, segments are cut
+//     hangover; if speech resumes the result is discarded (same transcripts, lower latency).
+//   * Per-language policy: for en/vi/ko, segments are cut
 //     at real pauses (>= --pause-ms, >= --min-seg s of speech) and decoded while
 //     the user is still talking; zh uses the speculative one-shot only.
 //   * ASR decoder on the NPU with a NaN guard (--asr-dev HTP0 --asr-fallback):
