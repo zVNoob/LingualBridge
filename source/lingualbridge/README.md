@@ -20,18 +20,7 @@ The goal is to start speaking the translation **under 2 seconds after the user s
 | End of speech → first audible word | median 1530 ms, p90 2410 ms |
 | Weakest link | Vietnamese ASR (WER ~19 % on the bench set); no spontaneous Vietnamese training data yet |
 
-Results and verdicts: [`ASR/README.md`](ASR/README.md) (accuracy) and [`harness/README.md`](harness/README.md) (latency, device). Full history: [`docs/history/WORKLOG.md`](docs/history/WORKLOG.md).
-
-## Start here
-
-| you want to… | read |
-|---|---|
-| set up a machine and clone the repo | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) |
-| understand how the pipeline fits together | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| train or evaluate the ASR model | [`docs/guides/asr-training.md`](docs/guides/asr-training.md) |
-| run the pipeline / benchmarks on the phone | [`docs/guides/device-benchmarking.md`](docs/guides/device-benchmarking.md) |
-| fine-tune the MT model | [`docs/guides/mt-finetuning.md`](docs/guides/mt-finetuning.md) |
-| contribute (rules, what not to commit, lessons learned) | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) |
+Results and verdicts: [`ASR/README.md`](ASR/README.md) (accuracy) and [`harness/README.md`](harness/README.md) (latency, device).
 
 ## Repository map
 

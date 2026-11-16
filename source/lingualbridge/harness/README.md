@@ -1,8 +1,7 @@
 # harness: the pipeline on the phone, and how fast it is
 
 C++ for the Snapdragon 8 Elite (OnePlus 13): a **benchmark harness** that measures end of speech → first audible word,
-and a **single-process pipeline** (`mono`) that is the product shape. How-to (build, deploy, run):
-[`docs/guides/device-benchmarking.md`](../docs/guides/device-benchmarking.md). This README holds **what we found**.
+and a **single-process pipeline** (`mono`) that is the product shape. This README holds **what we found**.
 
 ## Contents
 
@@ -152,5 +151,4 @@ fan. Collect an in-room test set with `envrec collect` before trusting any accur
 
 - `mono` replays files (no live mic yet; `envrec` shows the AAudio capture side works).
 - Korean TTS (`ko_KR-kss-medium`) is garbled: it needs pygoruut phonemes, which Piper 1.2 ignores. Korean latency is still valid.
-- The four Piper voices are the previous set, not the ones `docs/history/TTS_PLAN.md` selected.
 - Bench audio: zh/vi come from Common Voice (read speech). There is no spontaneous zh/vi set.

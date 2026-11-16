@@ -1,12 +1,12 @@
 # Models (not in git)
 
 The model files are 3.0 GB (the largest 1.4 GB) and are not stored in this repository. Get them from the offline
-package on Google Drive, **`ship.tar.xz`**: [DRIVE URL]. It contains this same folder with the models in place.
+package on Google Drive, **`LingualBridge.tar.xz`**: https://drive.google.com/drive/folders/1P6WGzBIx4_YqjPX4suEpygSESD-evS_H?usp=sharing. It contains this same folder with the models in place.
 
-From the repository root, after downloading `ship.tar.xz` next to it:
+From the repository root, after downloading `LingualBridge.tar.xz` next to it:
 
 ```sh
-tar -xJf ../ship.tar.xz ship/models            # about 3 GB
+tar -xJf ../LingualBridge.tar.xz ship/models            # about 3 GB
 cp -r ship/models/. models/ && rm -rf ship
 grep '  ./models/' MANIFEST.sha256 | sha256sum -c   # every line should say OK
 ```

@@ -57,7 +57,7 @@ say "      espeak-ng-data    $(du -sh "$PKG/espeak-ng-data" | cut -f1)"
 say "[4/7] models"
 cp "$ROOT/ASR/weights/gguf/r6-Q4_K_M.gguf" "$PKG/model/qwen3-asr-1.7b-4lang-q4km.gguf"
 cp "$ROOT/ASR/weights/gguf/mmproj-Qwen3-ASR-1.7B-Q8_0.gguf" "$PKG/model/mmproj-q8_0.gguf"
-MT_GGUF=${MT_GGUF:-$ROOT/models/hy-mt2-1.8b-q6_k.gguf}   # source not recorded; see docs/GETTING_STARTED.md
+MT_GGUF=${MT_GGUF:-$ROOT/models/hy-mt2-1.8b-q6_k.gguf}
 if [ -s "$MT_GGUF" ]; then
     cp "$MT_GGUF" "$PKG/model/hy-mt2-1.8b-q6_k.gguf"
     say "      hy-mt2-1.8b-q6_k.gguf  $(du -h "$PKG/model/hy-mt2-1.8b-q6_k.gguf" | cut -f1)  (downloaded)"

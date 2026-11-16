@@ -3,7 +3,7 @@
 # (OpenCL), decoder on the Hexagon NPU, MT also on the NPU, TTS on CPU.
 # Policy G (WORKLOG §17), 80 clips, paced like a conversation and thermally
 # guarded: >= 3 s between clips, and wait until NSP < 85 C and CPU < 90 C before
-# each one (never run the phone hot -- see docs/CONTRIBUTING.md).
+# each one (never run the phone hot).
 # Per-clip line in eos/split_temps.log: time, clip, NSP/CPU max before the clip.
 cd /data/local/tmp/s2st-qdc
 export LD_LIBRARY_PATH=$PWD/lib ADSP_LIBRARY_PATH=$PWD/lib

@@ -46,8 +46,8 @@ phone, one folder per app start (`/storage/emulated/0/Documents/LingualBridge`, 
 
 ## Models
 
-The offline package (`ship.tar.xz`) has them in `models/`. The git repository leaves them out (3.0 GB, too large
-for git): download `ship.tar.xz` from Google Drive ([DRIVE URL]); `models/README.md` shows how to copy only the
+The offline package (`LingualBridge.tar.xz`) has them in `models/`. The git repository leaves them out (3.0 GB, too large
+for git): download `LingualBridge.tar.xz` from Google Drive (https://drive.google.com/drive/folders/1P6WGzBIx4_YqjPX4suEpygSESD-evS_H?usp=sharing); `models/README.md` shows how to copy only the
 models in and check them. They are needed only to build (`build.sh`) or for the rooted install; the app already
 contains them.
 
@@ -169,5 +169,5 @@ Scored on the organisers' Round 3 sample set, 5 directions, with three different
 | our translation text | 29.8 | 86.1 |
 | after TTS + judge STT (Whisper-large-v3 / Qwen3-ASR base / Qwen3-ASR R7) | 26.6 / 26.9 / 27.9 | 82.6 / 83.2 / 83.3 |
 
-Full report: `source/lingualbridge/docs/eval/judge-chain-eval-2026-11-13.md`. (Measured before the language-detection
+(Measured before the language-detection
 script check; it can only change utterances whose language was misdetected.)
