@@ -8,9 +8,9 @@
 //   * ASR of utterance N+1 overlaps MT/TTS of utterance N (measured: -1.3 s per
 //     pair, measured with a one-process co-residency probe), with each stage on its own thread and device.
 //   * Speculative ASR: decode starts after --spec-ms of silence, inside the VAD
-//     hangover; if speech resumes the result is discarded (WORKLOG §17, config E:
+//     hangover; if speech resumes the result is discarded (config E:
 //     same transcripts, 19 -> 11 of 113 utterances over 2 s).
-//   * Per-language policy (WORKLOG §17, config G): for en/vi/ko, segments are cut
+//   * Per-language policy (config G): for en/vi/ko, segments are cut
 //     at real pauses (>= --pause-ms, >= --min-seg s of speech) and decoded while
 //     the user is still talking; zh uses the speculative one-shot only.
 //   * ASR decoder on the NPU with a NaN guard (--asr-dev HTP0 --asr-fallback):
@@ -448,7 +448,7 @@ struct AsrJob {
 class AsrEngine {
 public:
     // dec_dev: where the text decoder runs; enc_dev: the audio encoder (mmproj).
-    // The encoder is broken on HTP0 (WORKLOG §18), so keep it on GPUOpenCL.
+    // The encoder is broken on HTP0, so keep it on GPUOpenCL.
     // share_enc: reuse another engine's audio encoder instead of loading a second copy (~339 MB weights
     // + ~554 MB compute buffer on the GPU). Only valid for the SAME gguf (mtmd keeps the text model for
     // its vocab and embedding width) and when the two engines never run at the same time: the encoder
@@ -472,7 +472,7 @@ public:
         return ctx_ && mt_;
     }
     // Same prompt as the GGUF evals, with the known source language prefilled
-    // (saves ~4 decode steps; WORKLOG §17). src "" leaves the language to the model:
+    // (saves ~4 decode steps). src "" leaves the language to the model:
     //  - cands given: the prompt stops at "language", the candidate whose name's first
     //    token scores highest is prefilled, decoding continues from there. Free choice
     //    called short English phrases from the phone mic Korean ("Hello" -> "안녕").
@@ -837,7 +837,7 @@ int main(int argc, char ** argv) {
     double speech_min_s = 0.25;     // --speech-min-s: ...or this much speech in seconds. Short phrases with long quiet
                                     // padding (Round 3 Vietnamese) share only 0.26-0.39 but hold 0.27-2.0 s of speech;
                                     // the noise hallucinations of that run held 0.0 s (2026-11-15)
-    // TTS voices (TTS_REPORT.md, 2026-10-18): VI CakeByVPBank Piper v3 speaker 2 "Quang Huy", EN ryan-medium (ryan-high
+    // TTS voices (2026-10-18): VI CakeByVPBank Piper v3 speaker 2 "Quang Huy", EN ryan-medium (ryan-high
     // until 2026-11-16: same speaker, 640 vs 105 ms per first clause on the phone),
     // ZH huayan, KO YJin1983 female. --voice LANG=NAME[:SID] replaces one (e.g. vi=vi_VN-vais1000-medium).
     std::map<std::string, std::string> voices = {
@@ -988,13 +988,13 @@ int main(int argc, char ** argv) {
     if (!asr.load(asr_gguf.c_str(), mmproj.c_str(), n_threads, asr_dev.c_str(), asr_enc_dev.c_str())) { std::fprintf(stderr, "ASR load failed\n"); return 1; }
     // NaN guard fallback: a second copy of the decoder on the GPU (~1.1 GB), used only when the
     // primary (NPU) decode produces non-finite logits -- about 1 in several hundred utterances since
-    // the NPU lock (WORKLOG §20, §24). It shares the primary's audio encoder (saves ~0.9 GB of GPU
+    // the NPU lock. It shares the primary's audio encoder (saves ~0.9 GB of GPU
     // memory; the two engines run on the same thread, one after the other).
     //   --asr-fallback        load the decoder at the first NaN (that utterance waits a few seconds;
     //                         it stays loaded: NaNs come in bursts when the NPU is hot)
     //   --asr-fallback-eager  load it now (the old behaviour; ~1.1 GB more for the whole session)
     // Stock phones keep zram, not our 10 GB swap file, and ~7 GB of this process is NPU/GPU memory
-    // that cannot be swapped, so the margin matters (WORKLOG §24).
+    // that cannot be swapped, so the margin matters.
     auto load_fallback = [&]() {
         const double t0 = now_ms();
         const bool ok = asr_fb.load(asr_gguf.c_str(), mmproj.c_str(), n_threads, "GPUOpenCL", asr_enc_dev.c_str(), &asr);

@@ -31,7 +31,7 @@ struct VadConfig {
                                           // is user-facing latency)
     int      min_utterance_ms  = 300;     // reject clicks/breaths
     double   absolute_floor    = 3.0e-4;  // below this we are in true silence
-    // Live-mic fixes (2026-11-07, WORKLOG §21):
+    // Live-mic fixes (2026-11-07):
     int      preroll_ms        = 200;     // audio kept from before the onset decision: the onset
                                           // frames and soft starts ("s", "h") were dropped before
     int      floor_window_ms   = 3000;    // the floor never stays below the quietest frame of the

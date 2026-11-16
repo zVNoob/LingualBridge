@@ -1,7 +1,7 @@
 #!/system/bin/sh
 # eos_split.sh -- ASR split across devices: audio encoder (mmproj) on the Adreno
 # (OpenCL), decoder on the Hexagon NPU, MT also on the NPU, TTS on CPU.
-# Policy G (WORKLOG §17), 80 clips, paced like a conversation and thermally
+# Policy G, 80 clips, paced like a conversation and thermally
 # guarded: >= 3 s between clips, and wait until NSP < 85 C and CPU < 90 C before
 # each one (never run the phone hot).
 # Per-clip line in eos/split_temps.log: time, clip, NSP/CPU max before the clip.

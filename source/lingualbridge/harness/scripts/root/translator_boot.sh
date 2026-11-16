@@ -19,7 +19,7 @@
 #        script turns zram OFF once the file is on, so starting on zram would have it swapoff'd
 #        under the loaded models.
 #      - any other phone, e.g. a stock one with Oplus zram+hybridswap ("RAM expansion"): any active
-#        swap. Measured 2026-11-13 (WORKLOG §24): stock zram runs the live model set, +2 % latency.
+#        swap. Measured 2026-11-13: stock zram runs the live model set, +2 % latency.
 #   3. optionally wait for the ESP32 serial link (/dev/ttyACM*)
 #   4. wait until the battery is charging or above MIN_BATT, and NSP/CPU are below COOL_C
 #      (after a full drain the phone boots as soon as power returns; let it charge first)

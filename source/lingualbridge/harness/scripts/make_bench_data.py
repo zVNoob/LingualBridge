@@ -9,9 +9,8 @@ translation app actually receives:
   zh -> Common Voice         (crowdsourced read -- no conversational zh exists)
   vi -> Common Voice         (crowdsourced read -- no conversational vi exists)
 
-The zh/vi gap is a real limitation and is recorded in SUBSTITUTIONS.md: those
-two languages have no spontaneous corpus in the project at all, which is also
-open item 1 in WORKLOG.
+The zh/vi gap is a real limitation: those two languages have no spontaneous
+corpus in the project.
 """
 import argparse
 import json

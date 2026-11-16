@@ -1,7 +1,7 @@
 # patches
 
 `llama.cpp-conversion.patch` — local fixes to the `llama.cpp` submodule (pinned at `25747b08e`) that the
-Qwen3-ASR GGUF export depends on (WORKLOG §8):
+Qwen3-ASR GGUF export depends on:
 
 - `conversion/base.py`: the tokenizer probe-hash check rejects any trimmed vocabulary (bug #1).
 - `conversion/qwen3vl.py`: Qwen3-ASR conversion fixes for `rope.dimension_sections`, the top-level

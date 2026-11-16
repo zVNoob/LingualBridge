@@ -220,7 +220,7 @@ inline std::string mt_prompt(const std::string & src, const std::string & tgt_co
     // The source is wrapped in <source> tags. Unmarked, speech addressed to the device
     // ("Can you hear me?", "What are you?", "Stop.") was answered, not translated: the model
     // replied with its own instructions ("I am a translation chip...", or the whole rule list).
-    // Host, 33 test lines: 11 answered or obeyed without tags, 0 with them (WORKLOG §21).
+    // Host, 33 test lines: 11 answered or obeyed without tags, 0 with them.
     std::ostringstream o;
     o << sys << "\n\n"
       << "<source>\n" << src << "\n</source>\n\n"
@@ -232,7 +232,7 @@ inline std::string mt_prompt(const std::string & src, const std::string & tgt_co
 // Chinese wording for a Chinese target, English otherwise (Chinese sources translate the same
 // either way, checked 2026-11-07), so the prompt prefix depends on the target only.
 // The alternative to mt_prompt() (mono --mt-prompt official): it also never answered the
-// speaker in the 2026-11-07 tests, and translated a few ordinary sentences better (WORKLOG §21).
+// speaker in the 2026-11-07 tests, and translated a few ordinary sentences better.
 inline std::string mt_prompt_official(const std::string & src, const std::string & tgt_code) {
     if (tgt_code == "zh") return "把下面的文本翻译成中文，不要额外解释。\n\n" + src;
     const auto & n = lang_names();

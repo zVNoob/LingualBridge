@@ -9,7 +9,7 @@ No ESP-IDF, no Arduino core: the ROM loader loads the image straight into SRAM.
 | `blink/`, `fw/` | the first bare-metal tests (C): LED blink, and a serial PING/LED test |
 
 The phone side of the protocol is `harness/src/mono.cc` (`--esp`) and
-`harness/scripts/root/translator_boot.sh` (`ESP_DEV`); see WORKLOG §22.
+`harness/scripts/root/translator_boot.sh` (`ESP_DEV`).
 
 ## Build and flash
 
